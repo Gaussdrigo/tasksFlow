@@ -1,0 +1,7 @@
+Promts utilizados
+Muestrame ejemplos de manejo de errores globales de excepcion en spring boot para una arquitectura por capas de servicio,
+controladores, dtos de request y reponses con repositorios.
+
+Dame ejemplos de un servicio para una peticion Patch
+
+Cual es la Finalidad de la dependencia "Lombook"
