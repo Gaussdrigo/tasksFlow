@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import com.example.task.flow.dto.TaskRequest;
 import com.example.task.flow.dto.TaskResponse;
+import com.example.task.flow.exception.ResourceNotFoundException;
 import com.example.task.flow.model.Task;
 import com.example.task.flow.repository.TaskRepository;
 
@@ -63,4 +64,21 @@ public class TaskService {
 
         return response;
     }
+    public TaskResponse getTaskById(Long id) {
+        Task task = repository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Task not found with id: " + id)
+                );
+        return mapToResponse(task);
+    }
+    public void deleteTask(Long id) {
+
+        Task task = repository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Task not found with id: " + id)
+                );
+
+        repository.delete(task);
+    }
+
 }
