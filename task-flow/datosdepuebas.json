@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Implementar autenticación JWT",
+    "description": "Agregar seguridad a la API con JWT",
+    "priority": "HIGH"
+  },
+  {
+    "title": "Configurar Docker",
+    "description": "Crear docker-compose para base de datos y aplicación",
+    "priority": "MEDIUM"
+  },
+  {
+    "title": "Agregar validación de datos",
+    "description": "Usar Bean Validation para validar entradas",
+    "priority": "LOW"
+  }
+]
