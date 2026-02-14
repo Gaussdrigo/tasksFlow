@@ -80,5 +80,36 @@ public class TaskService {
 
         repository.delete(task);
     }
+    public TaskResponse updateTask(Long id, TaskRequest request) {
+
+        Task task = repository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Task not found with id: " + id)
+                );
+
+        task.setTitle(request.getTitle());
+        task.setDescription(request.getDescription());
+        task.setPriority(request.getPriority());
+
+        Task updatedTask = repository.save(task);
+
+        return mapToResponse(updatedTask);
+    }
+
+    public TaskResponse toggleTaskCompletion(Long id) {
+
+        Task task = repository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Task not found with id: " + id)
+                );
+
+        boolean currentStatus = task.isCompleted();
+
+        task.setCompleted(!currentStatus);
+
+        Task updatedTask = repository.save(task);
+
+        return mapToResponse(updatedTask);
+    }
 
 }
